@@ -1,4 +1,4 @@
-const VERSION = 'card-guide-c3e66967f6';
+const VERSION = 'card-guide-5bc117aa2f';
 const FILES = ['./', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION)
   .then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));

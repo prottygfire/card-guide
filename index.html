@@ -43,6 +43,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:start;vertical-align:
 td:first-child{font-weight:700}
 a{color:inherit;text-underline-offset:3px}
 @media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-size:18px}#gate td::before{color:var(--sub)}#gate td:nth-child(2)::before{content:"最低消費："}#gate td:nth-child(3)::before{content:"要先完成："}#gate td:nth-child(4)::before{content:"上限："}#gate td:nth-child(5)::before{content:"有效到："}}
+#use{padding-block:0 12px}#use .row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0}#use .row strong{font-weight:800}#use .row small{grid-column:1/3}#use .full strong{color:var(--hot)}
+#use .track{grid-column:1/3;height:12px;border-radius:6px;background:var(--line);overflow:hidden}#use .track i{display:block;height:100%;border-radius:6px;background:var(--c)}
 </style></head><body>
 <header>
 <h1>這筆刷哪張？</h1>
@@ -50,6 +52,7 @@ a{color:inherit;text-underline-offset:3px}
 <div id="pay" role="group" aria-label="付款方式"><button data-p="j">街口支付</button><button data-p="l">LINE Pay</button><button data-p="d">直接刷卡</button><button data-p="t">出國</button></div>
 <div id="due"></div>
 </header>
+<section id="use" hidden></section>
 <section style="padding-top:0"><div id="home">
 <input id="find" type="search" placeholder="找店家，例如：高鐵、momo、海底撈" aria-label="找店家">
 <div id="chips" role="group" aria-label="常用通路"><button data-q="超商">超商</button><button data-q="餐廳">餐廳</button><button data-q="飲料">飲料</button><button data-q="網購">網購</button><button data-q="加油">加油</button><button data-q="高鐵">高鐵</button><button data-q="停車">停車</button></div>
@@ -178,6 +181,25 @@ function trip(){
 }
 $('where').onclick=e=>{const b=e.target.closest('button');if(b){where=b.dataset.w;trip()}};
 $('amt').oninput=trip;
+// 每張卡這期已用多少。電腦上的檔案由程式填入 USED；手機用自己存的連線資料去讀，沒有就不顯示。
+const USED=null;
+const esc=x=>String(x??'').replace(/[&<>"]/g,m=>`&#${m.charCodeAt(0)};`),md=x=>String(x).slice(5).replace('-','/');
+function use(d){
+ if(!d||!Array.isArray(d.cards))return;let open=true;try{open=localStorage.getItem('card-guide.use')!=='0'}catch{}
+ const rows=d.cards.map(c=>{const past=c.reset<=today,none=c.used==null||past,p=none?0:Math.round(c.used/c.cap*100),full=!none&&c.used>=c.cap;
+  return `<div class="row ${full?'full':''}" style="--c:${(C[c.k]||C.big)[1]}"><b>${esc(c.name)}</b><strong>${none?'還沒有資料':full?'滿了':p<1&&c.used>0?'不到 1%':p+'%'}</strong><div class="track" role="progressbar" aria-label="${esc(c.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(p,100)}"><i style="width:${Math.min(p,100)}%"></i></div><small>${none?'上限 ':Number(c.used).toLocaleString()+'／'}${Number(c.cap).toLocaleString()} 元・${past?'新的一期已開始，等電腦更新':md(c.reset)+' 重新計算'}${c.note?'<br>'+esc(c.note):''}</small></div>`}).join('');
+ $('use').innerHTML=`<details class="sec" ${open?'open':''}><summary>這期已用多少</summary>${rows}<small>${esc(String(d.at).slice(5).replace('-','/'))} 更新，電腦開著時每小時一次。</small></details>`;$('use').hidden=false;
+ $('use').firstChild.ontoggle=e=>{try{localStorage.setItem('card-guide.use',e.target.open?'1':'0')}catch{}};
+}
+async function load(){
+ if(USED)return use(USED);
+ try{const cfg=JSON.parse(localStorage.getItem('habit.cfg'));if(!cfg?.url?.startsWith('https://script.google.com/')||!cfg.secret)return;
+  use(JSON.parse(localStorage.getItem('card-guide.used')));
+  const r=await(await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({secret:cfg.secret,action:'cardQuota'})})).json();
+  if(r.ok&&r.result){localStorage.setItem('card-guide.used',JSON.stringify(r.result));use(r.result)}
+ }catch{}
+}
+load();document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 const list2=ps=>ps.slice(0,2).map(pick).join('')+(ps.length>2?`<details class="more"><summary>再換 ${ps.length-2} 張</summary>${ps.slice(2).map(pick).join('')}</details>`:'');
 const art=(r,k)=>{const all=r[k]||[],ps=all.filter(live);return `<article><h3>${r[0]}</h3><p class="sub">${r[1]}</p>${ps.length?list2(ps):`<p>${all.length?'原本的回饋已到期，還沒重查。':r[5]||'這種付款方式沒有查到適合的卡，請換「直接刷卡」。'}</p>`}</article>`};
 function draw(){

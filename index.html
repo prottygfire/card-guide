@@ -17,9 +17,9 @@ header{padding-bottom:12px}
 h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 10px;font-weight:900}
 h2{font-size:clamp(22px,3.4vw,30px);line-height:1.2;margin:0 0 14px;font-weight:900}
 p{margin:0 0 12px;max-width:70ch}small,.sub{color:var(--sub);font-size:14px}
-#pay,#where{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 10px}#where{grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}
+#pay,#where{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0 10px}#where{grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}
 [hidden]{display:none!important}label{display:block;font-weight:700;margin:14px 0 6px}#amt{max-width:280px}#trip h2{margin-top:32px}.neg strong{color:var(--hot)}
-@media(max-width:560px){#pay{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#pay{grid-template-columns:repeat(2,minmax(0,1fr))}#pay :last-child{grid-column:1/3}}
 button{font:inherit;font-weight:700;min-height:48px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
 button[aria-pressed=true]{background:#0a5cff;border-color:#0a5cff;color:#fff}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
@@ -55,7 +55,7 @@ a{color:inherit;text-underline-offset:3px}
 <header>
 <h1>這筆刷哪張？</h1>
 <p>先選付款方式。一般店家看第一張，額度用完換第二張；特殊店家用搜尋。</p>
-<div id="pay" role="group" aria-label="付款方式"><button data-p="j">街口支付</button><button data-p="l">LINE Pay</button><button data-p="d">直接刷卡</button><button data-p="t">出國</button></div>
+<div id="pay" role="group" aria-label="付款方式"><button data-p="j">街口支付</button><button data-p="l">LINE Pay</button><button data-p="s">Samsung Pay</button><button data-p="d">直接刷卡</button><button data-p="t">出國</button></div>
 <div id="due"></div>
 </header>
 <section id="use" hidden></section>
@@ -72,7 +72,7 @@ a{color:inherit;text-underline-offset:3px}
 <div id="jpnote">
 <h2>日本怎麼付</h2>
 <ol>
-<li><b>店家收信用卡就直接刷。</b>先用大戶卡，單趟約 16,000 元內，超過換 Richart 切「玩旅刷」。要選日圓結帳，不要選台幣。</li>
+<li><b>店家收信用卡就直接刷，或用 Samsung Pay 感應。</b>先用大戶卡，單趟約 16,000 元內，超過換 Richart 切「玩旅刷」。要選日圓結帳，不要選台幣。</li>
 <li><b>只收現金或 PayPay 的店，再用掃碼。</b>用台新 Pay+，要先開通並切「Pay著刷」。</li>
 <li><b>付款前看 App 顯示的台幣金額。</b>免手續費不等於省下 1.5%，因為它用銀行賣出價換算，比刷卡匯率貴。</li>
 <li><b>交通卡儲值（Suica、ICOCA）用 Richart 切「玩旅刷」。</b>3.3% 扣手續費後實拿 1.8%。</li>
@@ -102,6 +102,7 @@ a{color:inherit;text-underline-offset:3px}
 <table class="stack"><thead><tr><th>付款方式</th><th>順序</th></tr></thead><tbody>
 <tr><td>街口支付</td><td><span data-until="2027-02-28">U Bear 3%（每期 7,500 元）→ </span>大戶卡 3.5%（官網未點名街口）→ U Bear 1%。</td></tr>
 <tr><td>LINE Pay</td><td><span data-until="2027-02-28">U Bear 3%（每期 7,500 元）→ </span>大戶卡 3.5% → Richart 切「Pay著刷」2.3%。<span data-until="2026-12-31">已領 12 月券的話，Richart 是 3.8%，可以最先用。</span></td></tr>
+<tr><td>Samsung Pay</td><td>和直接刷卡一樣：大戶卡 3.5% → Richart 切對方案 3.3%。</td></tr>
 <tr><td>直接刷卡</td><td>大戶卡 3.5% → Richart 切對方案 3.3%。</td></tr>
 </tbody></table>
 <p style="margin-top:12px">大戶卡每期約 16,000 元的額度由直接刷、海外、街口和 LINE Pay 共用。那一期直接刷或海外比較多，就不要再用它付街口和 LINE Pay。</p></details>
@@ -109,6 +110,7 @@ a{color:inherit;text-underline-offset:3px}
 <li><b>超商用街口或 LINE Pay 付，這四張卡都沒有回饋。</b>7-11、全家改用台新 Pay（在 Richart Life App）綁 Richart 並切「Pay著刷」，有 3.8%；代收、禮物卡和儲值不算。不想切方案就嗶大戶卡的悠遊卡，自動加值時有 3%，每期約 3,300 元內。</li>
 <li><b>大戶卡在連鎖飲料店、速食店和停車場沒有回饋，用街口或 LINE Pay 付也一樣。</b>這是永豐 2027 上半年公告寫明的。從實際發放的回饋驗證，全聯、管理費和手機費也沒有。</li>
 <li><b>Richart 綁街口拿不到加碼。</b>它適合直接刷，或在 LINE Pay 用「Pay著刷」。刷之前要先切方案，每天只能切一次，以當天 23:59 的方案計算整天消費。</li>
+<li><b>在店面用 Samsung Pay，等於刷實體卡。</b>U Bear 只有 1%，沒有街口、LINE Pay 的 3%，所以改綁大戶卡或 Richart。Samsung Pay 也不會觸發大戶卡的悠遊卡自動加值。華南卡能不能綁沒有查到。</li>
 <li><b>U Bear 和 Richart 逐筆捨去小數。</b>U Bear 單筆不到 100 元，1% 就是 0；不到 50 元，2% 加碼也是 0。</li>
 <li><b>大戶等級每個月要重新達成。</b>當月平均資產滿 30 萬，或單筆台幣換外幣滿 5,000 元，任一達成，下個月才是大戶。掉到「大大」就只剩 1%。</li>
 </ol></details>
@@ -132,7 +134,7 @@ const C={big:['永豐大戶卡','#e6261f','2027-06-30'],bear:['玉山 U Bear','#
 const Y='2026-12-31',big=['big','3.5%','每期約 16,000 元內；要維持大戶等級'],bigj=['big','3.5%','當期直接刷和海外不多時才用，合計約 16,000 元內；官網未點名街口'],bigl=['big','3.5%','當期直接刷和海外不多時才用，合計約 16,000 元內'],
 bear=['bear','3%','每期先刷到 7,500 元，超過剩 1%'],pay=['ri','2.3%','無低消，先切「Pay著刷」'],cp=['ri','3.8%','要先領 12 月券並綁台新 LINE 官方帳號；切「Pay著刷」，加碼上限 500 點',Y],hn=['hn','2%','單筆滿 300 元才有，每期上限 200 元；10 月後活動未查到',,1],bear1=['bear','1%','上面的額度都用完再刷；單筆滿 100 元才有'],bearq=['bear','3%','每期先刷到 7,500 元；連鎖飲料是否排除未查清',,1],
 Gj=[bear,bigj,bear1],Gl=[bear,bigl,cp,pay,hn],ez=['big','3%','改嗶大戶卡的悠遊卡，自動加值時才有回饋；每期約 3,300 元內'],
-ri=(m,r='3.3%')=>['ri',r,'先切「'+m+'」'],chill=['ri','10%','先切「Chill刷」；限直刷或 LINE Pay','2027-03-31'];
+ri=(m,r='3.3%')=>['ri',r,'先切「'+m+'」'],chill=['ri','10%','先切「Chill刷」；限直刷、Samsung Pay 或 LINE Pay','2027-03-31'];
 const D=[
 ['一般店家、不知道選哪張','沒列在下面的都看這裡',Gj,Gl,[big,ri('好饗刷／天天刷／大筆刷')]],
 ['便利商店（超商）','7-11、全家、萊爾富、OK',0,0,[['ri','3.8%','限 7-11、全家，用台新 Pay 付並切「Pay著刷」；代收、禮物卡、儲值不算'],ez],'用街口或 LINE Pay 付沒有回饋。改用台新 Pay 或嗶大戶卡的悠遊卡，請看「直接刷卡」。'],
@@ -170,6 +172,12 @@ const D=[
 ['其他國家實體店','',0,0,[['big','4.5%','跟國內共用加碼額度'],ri('玩旅刷')],'海外請直接刷卡，並選當地貨幣。'],
 ['保險費','',0,0,[['ri','1.3%','免切換']],'保費請直接刷 Richart。']
 ];
+// Samsung Pay：在店面感應等同刷實體卡，所以沿用「直接刷卡」那一欄，去掉要用別的 App、悠遊卡或線上付款的
+const WEB=/App 或網站|嗶卡|自動加值|Uber|停車|momo|iHerb|ChatGPT|Claude|KKday|Booking|機票|交通卡|保險費/;
+D.forEach((r,i)=>{r.s=WEB.test(r[0])?0:(r[4]||[]).filter(p=>!/悠遊卡|中油Pay|台新 Pay|線上/.test(p[2]));
+ if(WEB.test(r[0]))r.t='這類不是在店面感應付款，用不到 Samsung Pay，請看「直接刷卡」。';
+ if(/超商|全聯、大全聯/.test(r[0]))r.t='用 Samsung Pay 沒有查到回饋，請看「直接刷卡」裡的替代付法。';
+ if(!i)r.s.push(['bear','1%','在店面用 Samsung Pay 算實體刷卡，沒有 3%'])});
 const now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
 let was=false,mode='j';try{mode=localStorage.getItem('card-guide.pay')||'j'}catch{}
 const $=i=>document.getElementById(i),live=p=>(p[3]||C[p[0]][2])>=today;
@@ -181,7 +189,7 @@ const HOW=[
  [/台新 Pay/,['在 Richart Life App 開台新 Pay，綁 Richart 卡。','當天把方案切到「Pay著刷」。'+cut.replace('只剩 0.3%','超商就沒有回饋'),'結帳時出示台新 Pay 付款碼，超商單筆最多 3,000 元。','用 LINE Pay、街口或直接刷卡都不算。']],
  [/12 月券/,['在 LINE 加台新官方帳號並完成綁定。','領取 12 月的 LINE Pay 加碼券，限量。','當天把方案切到「Pay著刷」，用 LINE Pay 選 Richart 付款。'+cut,'平常 2.3%，加上券的 1.5%，共 3.8%。']],
  [/Pay著刷/,['打開 Richart Life App，把方案切到「Pay著刷」。','用 LINE Pay 付款，卡片選 Richart。',cut,'超商、全聯不算。']],
- [/Chill刷/,['確認店家在指定名單內，而且是獨立店面；開在百貨或商場裡的不算。','打開 Richart Life App，把方案切到「Chill刷」。',cut,'直接刷 Richart，或用 LINE Pay 選 Richart 付款。']],
+ [/Chill刷/,['確認店家在指定名單內，而且是獨立店面；開在百貨或商場裡的不算。','打開 Richart Life App，把方案切到「Chill刷」。',cut,'直接刷 Richart、用 Samsung Pay，或用 LINE Pay 選 Richart 付款。']],
  [/刷」/,['打開 Richart Life App，把方案切到上面寫的那一種。','直接刷 Richart 實體卡，或用 Apple Pay、Google 錢包、Samsung Pay。用街口或 LINE Pay 付不算。',cut,'忘了先切，當天 23:59 前補切也算。但同一天其他消費也會跟著改用新方案。']],
  [/悠遊卡/,['結帳時說要用悠遊卡，感應大戶卡。','餘額不夠時，會自動從大戶卡加值，加值那一筆有 3%。','用卡裡餘額付的部分沒有另外的回饋。']],
  [/當下就扣款/,['選付款方式時，選「立即付款」。','看到「稍後付款」「入住前扣款」就不要綁 U Bear，改綁別張。','付款後收到玉山刷卡通知，才算當下扣款。']],
@@ -230,11 +238,11 @@ async function load(){
 }
 load();document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 const list2=ps=>ps.slice(0,2).map(pick).join('')+(ps.length>2?`<details class="more"><summary>再換 ${ps.length-2} 張</summary>${ps.slice(2).map(pick).join('')}</details>`:'');
-const art=(r,k)=>{const all=r[k]||[],ps=all.filter(live);return `<article><h3>${r[0]}</h3><p class="sub">${r[1]}</p>${ps.length?list2(ps):`<p>${all.length?'原本的回饋已到期，還沒重查。':r[5]||'這種付款方式沒有查到適合的卡，請換「直接刷卡」。'}</p>`}</article>`};
+const art=(r,k)=>{const all=r[k]||[],ps=all.filter(live);return `<article><h3>${r[0]}</h3><p class="sub">${r[1]}</p>${ps.length?list2(ps):`<p>${all.length?'原本的回饋已到期，還沒重查。':(k==='s'&&r.t)||r[5]||'這種付款方式沒有查到適合的卡，請換「直接刷卡」。'}</p>`}</article>`};
 function draw(){
  const t=mode==='t';$('trip').hidden=!t;$('home').hidden=t;if(t)trip();
  document.querySelectorAll('#pay button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===mode));
- const q=$('find').value.trim().toLowerCase(),k={j:2,l:3,d:4,t:4}[mode];
+ const q=$('find').value.trim().toLowerCase(),k={j:2,l:3,s:'s',d:4,t:4}[mode];
  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===q));
  const rows=D.slice(q?0:1).filter(r=>!q||(r[0]+r[1]).toLowerCase().includes(q)),none=q&&!rows.length;
  $('hero').innerHTML=q&&!none?'':(none?'<p style="margin-top:14px">沒有列到這家店，先照一般店家刷。</p>':'')+art(D[0],k);

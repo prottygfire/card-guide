@@ -27,25 +27,31 @@ input{font:inherit;width:100%;min-height:48px;padding:0 14px;border:2px solid va
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 36px;margin-top:10px}
 article{border-top:1px solid var(--line);padding:16px 0}
 h3{margin:0;font-size:18px;line-height:1.35}article>.sub{margin:0 0 8px}
-.pick{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:0 10px;padding:5px 0;align-items:baseline}
-.pick i{width:14px;height:14px;border-radius:50%;border:4px solid var(--c);align-self:start;margin-top:6px}
+.pick{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:0 10px;padding:5px 0;align-items:baseline}
+.face{width:48px;height:30px;border-radius:4px;display:block;flex:none;box-shadow:0 0 0 1px light-dark(#0002,#ffffff59)}.pick>.face{align-self:start;margin-top:2px}
 .pick b{font-size:16px}.pick strong{font-size:18px;font-weight:800}
 article>.pick:first-of-type b,article>.pick:first-of-type strong{font-size:22px;line-height:1.3}
-article>.pick:first-of-type i{background:var(--c);margin-top:8px}
 .pick span{grid-column:2/4;color:var(--sub);font-size:14px;line-height:1.5}
+.how{grid-column:2/4}.how summary{min-height:36px;font-size:14px}.how ol{font-size:14px;line-height:1.55;padding-left:1.4em;margin-bottom:8px}.how li{margin-bottom:4px}
 .q{color:var(--hot);font-weight:700}
 #chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}#chips button{min-height:44px;padding:0 14px;font-weight:600}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}summary::before{content:"＋"}details[open]>summary::before{content:"－"}summary::-webkit-details-marker{display:none}
-#hero article{border:0;padding-bottom:4px}details.sec{border-top:1px solid var(--line);padding:8px 0}details.sec>summary{font-size:20px;min-height:56px}.more summary{font-size:14px;color:var(--sub)}#all.q>summary{display:none}#due:empty{display:none}#due{border:2px solid var(--hot);border-radius:10px;padding:10px 14px;margin:12px 0 0}
+#hero article{border:0;padding-bottom:4px}details.sec{border-top:1px solid var(--line);padding:8px 0}details.sec>summary{font-size:20px;min-height:56px}.more summary{font-size:14px;color:var(--sub)}#all.q>summary{display:none}#all.q{color:inherit;font-weight:inherit}#due:empty{display:none}#due{border:2px solid var(--hot);border-radius:10px;padding:10px 14px;margin:12px 0 0}
 .band{background:var(--soft)}
 ol,ul{margin:0;padding-left:1.3em;max-width:75ch}li{margin-bottom:10px}
 table{width:100%;border-collapse:collapse}th,td{text-align:start;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--sub)}
 td:first-child{font-weight:700}
 a{color:inherit;text-underline-offset:3px}
 @media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-size:18px}#gate td::before{color:var(--sub)}#gate td:nth-child(2)::before{content:"最低消費："}#gate td:nth-child(3)::before{content:"要先完成："}#gate td:nth-child(4)::before{content:"上限："}#gate td:nth-child(5)::before{content:"有效到："}}
-#use{padding-block:0 12px}#use .row>summary{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;font-weight:400}#use .row>summary::before{content:none}#use .more::after{content:"看明細 ＋";display:block;color:var(--ink);font-weight:700}#use [open]>summary .more::after{content:"收起 －"}#use h4{margin:10px 0 2px;font-size:15px}#use ul{list-style:none;padding:0 0 8px;margin:0}#use li{display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;margin:0;padding:5px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}#use .prev{border-top:2px solid var(--line);margin-top:8px}#use li.off{color:var(--sub)}#use .row strong{font-weight:800}#use .row small{grid-column:1/3}#use .full strong{color:var(--hot)}
+#use{padding-block:0 12px}#use .row>summary{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;font-weight:400}#use .row>summary::before{content:none}#use .more::after{content:"看明細 ＋";display:block;color:var(--ink);font-weight:700}#use [open]>summary .more::after{content:"收起 －"}#use h4{margin:10px 0 2px;font-size:15px}#use ul{list-style:none;padding:0 0 8px;margin:0}#use li{display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;margin:0;padding:5px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}#use .prev{border-top:2px solid var(--line);margin-top:8px}#use li.off{color:var(--sub)}#use .row strong{font-weight:800}#use .row summary>b{display:flex;align-items:center;gap:10px}#use .row strong{align-self:center}#use .row small{grid-column:1/3}#use .full strong{color:var(--hot)}
 #use .track{grid-column:1/3;height:12px;border-radius:6px;background:var(--line);overflow:hidden}#use .track i{display:block;height:100%;border-radius:6px;background:var(--c)}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="k-big" viewBox="0 0 48 30"><rect width="48" height="30" rx="3" fill="#231815"/><g fill="#d3b26c"><circle cx="5" cy="4.6" r="1.7"/><rect x="8" y="3.9" width="9" height="1.5" rx=".7"/><rect x="5" y="11" width="7" height="5.6" rx="1"/><circle cx="25" cy="13" r="6"/><rect x="19" y="20.4" width="12" height="1.8" rx=".9"/><path d="M34 24h2l1 2.6 1.6-2.6h6.4l-1.8 3.4H36z"/></g><path d="M21.6 12h4M23.6 9.8v2.2l-2 3.4M23.6 12l1.6 3M26 14.8l2-4.4 1.6 4.4z" stroke="#231815" stroke-width=".9" fill="none"/></symbol>
+<symbol id="k-bear" viewBox="0 0 48 30"><rect width="48" height="30" rx="3" fill="#ffe545"/><g transform="translate(8 11)" fill="#111"><circle cx="-3.4" cy="-3.6" r="1.6"/><circle cx="3.4" cy="-3.6" r="1.6"/><circle r="4.7"/><rect x="-2.6" y="3" width="5.2" height="7" rx="2.4"/><ellipse cy="1.4" rx="2.4" ry="1.8" fill="#fff"/><g fill="#ffe545"><circle cx="-1.7" cy="-1" r=".6"/><circle cx="1.7" cy="-1" r=".6"/><circle cy="1" r=".7" fill="#111"/></g></g><g transform="translate(18.6 11)" fill="#fff"><circle cx="-3.4" cy="-3.6" r="1.6"/><circle cx="3.4" cy="-3.6" r="1.6"/><circle r="4.7"/><rect x="-2.6" y="3" width="5.2" height="7" rx="2.4"/><g fill="#111"><circle cx="-1.7" cy="-1" r=".6"/><circle cx="1.7" cy="-1" r=".6"/><circle cy="1" r=".7" fill="#111"/></g></g><g transform="translate(29.2 11)" fill="#111"><circle cx="-3.4" cy="-3.6" r="1.6"/><circle cx="3.4" cy="-3.6" r="1.6"/><circle r="4.7"/><rect x="-2.6" y="3" width="5.2" height="7" rx="2.4"/><ellipse cy="1.4" rx="2.4" ry="1.8" fill="#fff"/><g fill="#fff"><circle cx="-1.7" cy="-1" r=".6"/><circle cx="1.7" cy="-1" r=".6"/><circle cy="1" r=".7" fill="#111"/></g></g><g transform="translate(39.8 10)" fill="#111"><circle cx="-3.4" cy="-3.6" r="1.6"/><circle cx="3.4" cy="-3.6" r="1.6"/><circle r="4.7"/><rect x="-2.6" y="3" width="5.2" height="7" rx="2.4"/><ellipse cy="1.4" rx="2.4" ry="1.8" fill="#fff"/><g fill="#fff"><circle cx="-1.7" cy="-1" r=".6"/><circle cx="1.7" cy="-1" r=".6"/><circle cy="1" r=".7" fill="#111"/></g></g><rect x="6" y="10" width="5.4" height="4.4" rx=".8" fill="#c79a2b"/><circle cx="38.6" cy="25" r="3.2" fill="#eb001b"/><circle cx="42.4" cy="25" r="3.2" fill="#f79e1b"/></symbol>
+<symbol id="k-ri" viewBox="0 0 48 30"><rect width="48" height="30" rx="3" fill="#0c0c0e"/><rect x="4" y="3.6" width="10" height="1.8" rx=".9" fill="#fff"/><rect x="5" y="10.5" width="7" height="5.6" rx="1" fill="#d5d7db"/><path d="M21 9.5c3-1.500 6-4 9-4.500 4-.5 8 1.500 12 2.500-2 2-5 1.500-7 .8M21 9.500c1 2.500 5 2.500 8 2l-1.500 8-3 5.500h5l2-3 1 3h7c.5-5-1.500-11-4.500-16" fill="none" stroke="#fff" stroke-width="1.200" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 13l3 1.500 3-1.500v3.600l-3-1.500-3 1.500z" fill="#e3262b"/></symbol>
+<symbol id="k-hn" viewBox="0 0 48 30"><defs><clipPath id="hc"><rect width="48" height="30" rx="3"/></clipPath></defs><g clip-path="url(#hc)"><rect width="48" height="30" fill="#fff"/><circle cx="5" cy="14" r="7" fill="#a3208c" opacity=".55"/><circle cx="22.500" cy="10" r="5" fill="#d5304f"/><circle cx="32" cy="15.500" r="6" fill="#6a45a8"/><circle cx="23" cy="23" r="7" fill="#1fa3bd"/><circle cx="12.500" cy="21" r="5" fill="#6a45a8"/><circle cx="4" cy="26" r="4" fill="#1fa3bd"/><circle cx="44" cy="6" r="5" fill="#1fa3bd"/><circle cx="44" cy="15" r="4.500" fill="#a3208c"/><circle cx="31" cy="24" r="3" fill="#a3208c"/></g><rect x="5" y="10.500" width="6.500" height="5.400" rx="1" fill="#c9ccd1"/><rect x="3" y="3" width="13" height="1.800" rx=".9" fill="#8d9197"/><rect x=".4" y=".4" width="47.200" height="29.200" rx="2.700" fill="none" stroke="#b9bdc4" stroke-width=".8"/></symbol>
+</svg>
 <header>
 <h1>這筆刷哪張？</h1>
 <p>先選付款方式。一般店家看第一張，額度用完換第二張；特殊店家用搜尋。</p>
@@ -70,11 +76,15 @@ a{color:inherit;text-underline-offset:3px}
 <li><b>只收現金或 PayPay 的店，再用掃碼。</b>用台新 Pay+，要先開通並切「Pay著刷」。</li>
 <li><b>付款前看 App 顯示的台幣金額。</b>免手續費不等於省下 1.5%，因為它用銀行賣出價換算，比刷卡匯率貴。</li>
 <li><b>交通卡儲值（Suica、ICOCA）用 Richart 切「玩旅刷」。</b>3.3% 扣手續費後實拿 1.8%。</li>
+<li><b>Richart 一天只能選一種方案，整天都照它算。</b>掃 PayPay 要「Pay著刷」，直接刷 Richart 要「玩旅刷」；沒選到的那種只剩 0.3%。每天只能切一次，台灣時間 23:59（日本 00:59）的方案算整天。<br><b>建議：</b>直接刷用大戶卡（不用切方案），Richart 平常停在「Pay著刷」。只有大戶卡額度用完又要直接刷大筆，或要儲值交通卡的那天，才切「玩旅刷」。</li>
 </ol>
 <h2>PayPay 可以綁哪張卡</h2>
 <p>台灣的卡通常無法直接綁進日本的 PayPay App，要用台灣的 App 掃店家的 PayPay 碼。</p>
 <ul>
-<li data-until="2027-12-31"><b>台新 Pay+：</b>在 Richart Life App 的「海外支付」，綁 Richart 卡。3.8% 點數，到 2027/12/31。</li>
+<li data-until="2026-12-31"><b>街口綁華南帳戶（不是卡）：</b>先在街口 App 登記，有 10% 街口幣；每筆最多 30 元、每月最多 200 元，名額有限，到 12/31。小額先用這個，例如每筆 300 元以內、合計 2,000 元。</li>
+<li data-until="2027-06-30"><b>街口綁信用卡：</b>街口只點名自家聯名的「台新街口豬富卡」，共 2%。常用的這四張都沒有查到日本回饋，不要用街口綁它們。</li>
+<li><b>街口用帳戶餘額：</b>銀牌會員以上 1%。街口的付法都不收 1.5% 手續費，藥妝店可以先看街口 App 有沒有店家優惠券。</li>
+<li data-until="2027-12-31"><b>台新 Pay+（一般情況首選）：</b>在 Richart Life App 的「海外支付」，綁 Richart 卡。3.8% 點數，到 2027/12/31。</li>
 <li><b>玉山 Wallet：</b>可以綁 U Bear，但第三方整理說沒有回饋，不建議。</li>
 <li><b>不能用：</b>大戶卡和華南卡；街口只能綁台新街口卡；LINE Pay 沒有支援日本 PayPay。</li>
 <li>標示「PayPay Money Only」的店、網購和部分販賣機不能掃，仍要帶信用卡和少量現金。</li>
@@ -96,7 +106,7 @@ a{color:inherit;text-underline-offset:3px}
 </tbody></table>
 <p style="margin-top:12px">大戶卡每期約 16,000 元的額度由直接刷、海外、街口和 LINE Pay 共用。那一期直接刷或海外比較多，就不要再用它付街口和 LINE Pay。</p></details>
 <details class="sec"><summary>最容易漏掉回饋的地方</summary><ol>
-<li><b>這四張卡在便利商店付款都沒有查到回饋。</b>用街口綁 U Bear 刷超商，拿不到 3%。改嗶大戶卡的悠遊卡，自動加值時有 3%，每期約 3,300 元內。</li>
+<li><b>超商用街口或 LINE Pay 付，這四張卡都沒有回饋。</b>7-11、全家改用台新 Pay（在 Richart Life App）綁 Richart 並切「Pay著刷」，有 3.8%；代收、禮物卡和儲值不算。不想切方案就嗶大戶卡的悠遊卡，自動加值時有 3%，每期約 3,300 元內。</li>
 <li><b>大戶卡在連鎖飲料店、速食店和停車場沒有回饋，用街口或 LINE Pay 付也一樣。</b>這是永豐 2027 上半年公告寫明的。從實際發放的回饋驗證，全聯、管理費和手機費也沒有。</li>
 <li><b>Richart 綁街口拿不到加碼。</b>它適合直接刷，或在 LINE Pay 用「Pay著刷」。刷之前要先切方案，每天只能切一次，以當天 23:59 的方案計算整天消費。</li>
 <li><b>U Bear 和 Richart 逐筆捨去小數。</b>U Bear 單筆不到 100 元，1% 就是 0；不到 50 元，2% 加碼也是 0。</li>
@@ -104,13 +114,15 @@ a{color:inherit;text-underline-offset:3px}
 </ol></details>
 <details class="sec"><summary>每項回饋的門檻</summary><p>已到期的項目會自動隱藏。</p><table class="stack" id="gate"><thead><tr><th>回饋</th><th>最低消費</th><th>要先完成</th><th>上限</th><th>有效到</th></tr></thead><tbody id="cards"></tbody></table></details>
 <details class="sec"><summary>換年要留意</summary><ul>
-<li data-until="2026-12-31"><b>12/31 截止：</b>Richart「Chill刷」最高 10%、LINE Pay 領券加碼。明年是否延續尚未查到。</li>
+<li data-until="2026-12-31"><b>12/31 截止：</b>Richart 的 LINE Pay 領券加碼。明年是否延續尚未查到。</li>
+<li data-until="2027-03-31"><b>2027/3/31 截止：</b>Richart「Chill刷」最高 10%。</li>
 <li data-until="2026-12-31"><b>12/31 前：</b>12 月的 LINE Pay 1.5% 加碼券要先領取，並綁定台新 LINE 官方帳號，每月上限 500 點，數量有限。</li>
 <li data-until="2027-06-30"><b>2027/6/30 截止：</b>大戶卡的現行回饋。U Bear 更早，到 2027/2/28。</li>
 <li data-from="2027-07-01">這張表的權益已超過半年沒查，請先重查再使用。</li>
 </ul></details>
 <details class="sec"><summary>查證範圍與來源</summary>
 <p>只列四張常用卡：玉山 U Bear、永豐大戶卡、台新 Richart（原 GoGo）、華南 i網購。查詢日 2026/12/23。標示「<span class="q">待確認</span>」的項目，官方頁沒寫清楚或只有第三方資料，一律排在已確認的卡後面。海外交易另有 1.5% 手續費，只有「出國」頁已扣除，其他頁沒有扣。</p>
+<p>卡片小圖是自己畫的簡化版，不是銀行的圖檔。</p>
 <ul id="src"></ul></details>
 </section>
 <script>
@@ -120,10 +132,10 @@ const C={big:['永豐大戶卡','#e6261f','2027-06-30'],bear:['玉山 U Bear','#
 const Y='2026-12-31',big=['big','3.5%','每期約 16,000 元內；要維持大戶等級'],bigj=['big','3.5%','當期直接刷和海外不多時才用，合計約 16,000 元內；官網未點名街口'],bigl=['big','3.5%','當期直接刷和海外不多時才用，合計約 16,000 元內'],
 bear=['bear','3%','每期先刷到 7,500 元，超過剩 1%'],pay=['ri','2.3%','無低消，先切「Pay著刷」'],cp=['ri','3.8%','要先領 12 月券並綁台新 LINE 官方帳號；切「Pay著刷」，加碼上限 500 點',Y],hn=['hn','2%','單筆滿 300 元才有，每期上限 200 元；10 月後活動未查到',,1],bear1=['bear','1%','上面的額度都用完再刷；單筆滿 100 元才有'],bearq=['bear','3%','每期先刷到 7,500 元；連鎖飲料是否排除未查清',,1],
 Gj=[bear,bigj,bear1],Gl=[bear,bigl,cp,pay,hn],ez=['big','3%','改嗶大戶卡的悠遊卡，自動加值時才有回饋；每期約 3,300 元內'],
-ri=(m,r='3.3%')=>['ri',r,'先切「'+m+'」'],chill=['ri','10%','先切「Chill刷」；限直刷或 LINE Pay','2026-12-31'];
+ri=(m,r='3.3%')=>['ri',r,'先切「'+m+'」'],chill=['ri','10%','先切「Chill刷」；限直刷或 LINE Pay','2027-03-31'];
 const D=[
 ['一般店家、不知道選哪張','沒列在下面的都看這裡',Gj,Gl,[big,ri('好饗刷／天天刷／大筆刷')]],
-['便利商店（超商）','7-11、全家、萊爾富、OK',0,0,[ez],'這四張卡用街口或 LINE Pay 刷超商都沒有查到回饋。改嗶大戶卡的悠遊卡，請看「直接刷卡」。'],
+['便利商店（超商）','7-11、全家、萊爾富、OK',0,0,[['ri','3.8%','限 7-11、全家，用台新 Pay 付並切「Pay著刷」；代收、禮物卡、儲值不算'],ez],'用街口或 LINE Pay 付沒有回饋。改用台新 Pay 或嗶大戶卡的悠遊卡，請看「直接刷卡」。'],
 ['水電瓦斯、電信費、稅費','',0,0,0,'這四張卡沒有查到有回饋的付法，用哪張都可以。'],
 ['家樂福（萬家福）、超市','全聯、大全聯除外',Gj,Gl,[big,ri('天天刷')]],
 ['全聯、大全聯','',0,0,[ez],'大戶、Richart 都明列沒有回饋。可以直接嗶大戶卡的悠遊卡，請看「直接刷卡」。'],
@@ -161,12 +173,26 @@ const D=[
 const now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
 let was=false,mode='j';try{mode=localStorage.getItem('card-guide.pay')||'j'}catch{}
 const $=i=>document.getElementById(i),live=p=>(p[3]||C[p[0]][2])>=today;
-const pick=p=>{const c=C[p[0]];return `<div class="pick" style="--c:${c[1]}"><i></i><b>${c[0]}</b><strong>${p[1]}</strong><span>${p[4]?'<em class="q" style="font-style:normal">待確認</em>　':''}${p[2]}${p[3]?`（到 ${p[3].slice(5).replace('-','/')}）`:''}</span></div>`};
+const face=k=>`<svg class="face" aria-hidden="true"><use href="#k-${C[k]?k:'big'}"/></svg>`;
+// 步驟比較多的付法，展開看怎麼做
+const cut='一天只能切一次，當天台灣時間 23:59 停在哪個方案，整天就照哪個算；沒切對只剩 0.3%。';
+const HOW=[
+ [/Pay\+/,['先在 Richart Life App 開通台新 Pay+，綁 Richart 卡。','當天把方案切到「Pay著刷」。'+cut,'結帳時打開 App 的「海外支付」，掃店家的 PayPay 碼（韓國掃合作店家的碼），或出示付款碼。','付款前看 App 顯示的台幣金額。這種付法不收 1.5% 手續費。','帳單上要出現「台新電子支付」才有回饋。']],
+ [/台新 Pay/,['在 Richart Life App 開台新 Pay，綁 Richart 卡。','當天把方案切到「Pay著刷」。'+cut.replace('只剩 0.3%','超商就沒有回饋'),'結帳時出示台新 Pay 付款碼，超商單筆最多 3,000 元。','用 LINE Pay、街口或直接刷卡都不算。']],
+ [/12 月券/,['在 LINE 加台新官方帳號並完成綁定。','領取 12 月的 LINE Pay 加碼券，限量。','當天把方案切到「Pay著刷」，用 LINE Pay 選 Richart 付款。'+cut,'平常 2.3%，加上券的 1.5%，共 3.8%。']],
+ [/Pay著刷/,['打開 Richart Life App，把方案切到「Pay著刷」。','用 LINE Pay 付款，卡片選 Richart。',cut,'超商、全聯不算。']],
+ [/Chill刷/,['確認店家在指定名單內，而且是獨立店面；開在百貨或商場裡的不算。','打開 Richart Life App，把方案切到「Chill刷」。',cut,'直接刷 Richart，或用 LINE Pay 選 Richart 付款。']],
+ [/刷」/,['打開 Richart Life App，把方案切到上面寫的那一種。','直接刷 Richart 實體卡，或用 Apple Pay、Google 錢包、Samsung Pay。用街口或 LINE Pay 付不算。',cut,'忘了先切，當天 23:59 前補切也算。但同一天其他消費也會跟著改用新方案。']],
+ [/悠遊卡/,['結帳時說要用悠遊卡，感應大戶卡。','餘額不夠時，會自動從大戶卡加值，加值那一筆有 3%。','用卡裡餘額付的部分沒有另外的回饋。']],
+ [/當下就扣款/,['選付款方式時，選「立即付款」。','看到「稍後付款」「入住前扣款」就不要綁 U Bear，改綁別張。','付款後收到玉山刷卡通知，才算當下扣款。']],
+ [/中油Pay/,['在中油Pay 綁 U Bear 卡。','到玉山登錄當月活動。','當月用中油Pay 加油合計滿 3,000 元，才有另外的 3%。']]];
+const how=t=>{const h=HOW.find(x=>x[0].test(t));return h?`<details class="how"><summary>怎麼做</summary><ol>${h[1].map(x=>`<li>${x}</li>`).join('')}</ol></details>`:''};
+const pick=p=>{const c=C[p[0]];return `<div class="pick" style="--c:${c[1]}">${face(p[0])}<b>${c[0]}</b><strong>${p[1]}</strong><span>${p[4]?'<em class="q" style="font-style:normal">待確認</em>　':''}${p[2]}${p[3]?`（到 ${p[3].slice(5).replace('-','/')}）`:''}</span>${how(p[2])}</div>`};
 // 出國：[卡, 付法, 國家, 基本%, 加碼%, 加碼可刷額(台幣,0=無上限), 成本%, 成本名稱, 說明, 到期日, 待確認]
 const F='手續費',X='匯差約',N=[
 ['big','直接刷','jp kr xx',2,2.5,16000,1.5,F,'要維持大戶等級；額度和國內消費共用'],
 ['ri','直接刷，切「玩旅刷」','jp kr xx',3.3,0,0,1.5,F,'額度很高，適合大額；當天切好方案'],
-['ri','台新 Pay+ 掃 PayPay','jp',3.8,0,0,1.6,X,'切「Pay著刷」，和「玩旅刷」同一天只能擇一'],
+['ri','台新 Pay+ 掃 PayPay','jp',3.8,0,0,1.6,X,'當天要切「Pay著刷」；直接刷 Richart 要切「玩旅刷」，一天只能選一種，請看下方說明'],
 ['ri','台新 Pay+ 掃碼','kr',3.8,0,0,1.8,X,'韓元匯差只有一筆網友實測；切「Pay著刷」',,1],
 ['bear','直接刷','jp kr xx',1,0,0,1.5,F,'倒貼，出國不要刷']];
 let where='jp';
@@ -177,7 +203,7 @@ function trip(){
  $('net').innerHTML=N.filter(n=>n[2].includes(where)&&(n[9]||C[n[0]][2])>=today).map(n=>{
   const got=a*n[3]/100+Math.min(a,n[5]||a)*n[4]/100,cost=a*n[6]/100;return{n,got,cost,net:Math.round(got-cost)}})
  .sort((x,y)=>(x.net<0)-(y.net<0)||(x.n[10]||0)-(y.n[10]||0)||y.net-x.net||(y.n[3]+y.n[4]-y.n[6])-(x.n[3]+x.n[4]-x.n[6])).map(({n,got,cost,net})=>{const c=C[n[0]],g=n[3]+n[4],e=n[9]||C[n[0]][2];
-  return `<article><div class="pick ${net<0?'neg':''}" style="--c:${c[1]}"><i></i><b>${c[0]}</b><strong>${net<0?'倒貼':'實拿'} ${Math.abs(net).toLocaleString()} 元</strong><span>${n[10]?'<em class="q" style="font-style:normal">待確認</em>　':''}${n[1]}：回饋 ${f(g)}% － ${n[7]} ${f(n[6])}% ＝ <b style="font-size:inherit">${f(g-n[6])}%</b>${n[5]?`（加碼到約 ${n[5].toLocaleString()} 元）`:''}<br>回饋 ${Math.round(got).toLocaleString()} 元，成本 ${Math.round(cost).toLocaleString()} 元。${n[8]}（到 ${e.replaceAll('-','/')}）</span></div></article>`}).join('');
+  return `<article><div class="pick ${net<0?'neg':''}" style="--c:${c[1]}">${face(n[0])}<b>${c[0]}</b><strong>${net<0?'倒貼':'實拿'} ${Math.abs(net).toLocaleString()} 元</strong><span>${n[10]?'<em class="q" style="font-style:normal">待確認</em>　':''}${n[1]}：回饋 ${f(g)}% － ${n[7]} ${f(n[6])}% ＝ <b style="font-size:inherit">${f(g-n[6])}%</b>${n[5]?`（加碼到約 ${n[5].toLocaleString()} 元）`:''}<br>回饋 ${Math.round(got).toLocaleString()} 元，成本 ${Math.round(cost).toLocaleString()} 元。${n[8]}（到 ${e.replaceAll('-','/')}）</span>${how(n[1]+n[8])}</div></article>`}).join('');
 }
 $('where').onclick=e=>{const b=e.target.closest('button');if(b){where=b.dataset.w;trip()}};
 $('amt').oninput=trip;
@@ -190,7 +216,7 @@ function use(d){
  const part=(xs,h,off)=>{const y=xs.filter(Boolean);return y.length?`<h4>${h}　${n(y.reduce((s,x)=>s+x[2],0))} 元</h4><ul>${y.map(x=>`<li class="${off?'off':''}"><span>${esc(x[0])}</span><span>${esc(x[1])}${x[3]>10&&x[3]<90?`<small>　${x[3]}%</small>`:''}</span><span>${n(x[2])}</span></li>`).join('')}</ul>`:''};
  const rows=d.cards.map(c=>{const past=c.reset<=today,none=c.used==null||past,p=none?0:Math.round(c.used/c.cap*100),full=!none&&c.used>=c.cap,it=past?[]:c.items||[];
   const list=xs=>{const yes=xs.filter(x=>x[3]>=90),no=xs.filter(x=>x[3]<=10),mid=xs.filter(x=>x[3]>10&&x[3]<90),est=Math.round(mid.reduce((s,x)=>s+x[2]*x[3]/100,0));return part(yes,'算進額度')+(mid.length?part(mid,'不確定，只估 '+n(est)+' 元算進額度；共')+'<small>％＝同樣的花費，過去刷玉山拿到加碼的比例。付現的在餐費後面加「現金」就不會算。</small>':'')+part(no,'不占額度，或不是刷這張',1)};
-  return `<details class="row ${full?'full':''}" data-k="${esc(c.k)}" ${was.has(c.k)?'open':''} style="--c:${(C[c.k]||C.big)[1]}"><summary><b>${esc(c.name)}</b><strong>${none?'還沒有資料':full?'滿了':p<1&&c.used>0?'不到 1%':p+'%'}</strong><div class="track" role="progressbar" aria-label="${esc(c.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(p,100)}"><i style="width:${Math.min(p,100)}%"></i></div><small class="more">${none?'上限 ':n(c.used)+'／'}${n(c.cap)} 元・${past?'新的一期已開始，等電腦更新':md(c.reset)+' 起刷的算下一期'}${c.note?'<br>'+esc(c.note):''}</small></summary>${it.length?list(it)+(c.cut?'<small>太多筆，較早的沒有列出。</small>':''):'<p class="sub">這期還沒有花費。</p>'}${c.prev?`<div class="prev"><h4>上一期　用了 ${n(c.prev.used)} 元</h4>${list(c.prev.items)}</div>`:''}</details>`}).join('');
+  return `<details class="row ${full?'full':''}" data-k="${esc(c.k)}" ${was.has(c.k)?'open':''} style="--c:${(C[c.k]||C.big)[1]}"><summary><b>${face(c.k)}${esc(c.name)}</b><strong>${none?'還沒有資料':full?'滿了':p<1&&c.used>0?'不到 1%':p+'%'}</strong><div class="track" role="progressbar" aria-label="${esc(c.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(p,100)}"><i style="width:${Math.min(p,100)}%"></i></div><small class="more">${none?'上限 ':n(c.used)+'／'}${n(c.cap)} 元・${past?'新的一期已開始，等電腦更新':md(c.reset)+' 起刷的算下一期'}${c.note?'<br>'+esc(c.note):''}</small></summary>${it.length?list(it)+(c.cut?'<small>太多筆，較早的沒有列出。</small>':''):'<p class="sub">這期還沒有花費。</p>'}${c.prev?`<div class="prev"><h4>上一期　用了 ${n(c.prev.used)} 元</h4>${list(c.prev.items)}</div>`:''}</details>`}).join('');
  $('use').innerHTML=`<details class="sec" ${open?'open':''}><summary>這期已用多少</summary>${rows}<small>${esc(String(d.at).slice(5).replace('-','/'))} 更新，電腦開著時每小時一次。</small></details>`;$('use').hidden=false;
  $('use').firstChild.ontoggle=e=>{try{localStorage.setItem('card-guide.use',e.target.open?'1':'0')}catch{}};
 }
@@ -218,12 +244,12 @@ function draw(){
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('find').value=$('find').value===b.dataset.q?'':b.dataset.q;draw()};
 $('pay').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.p;try{localStorage.setItem('card-guide.pay',mode)}catch{}draw()};
 $('find').oninput=draw;draw();
-const T=[["大戶卡 國內 3.5%、國外 4.5%", "無", "大戶等級（當月平均資產 30 萬，或單筆換匯 5,000 元，次月生效）；永豐數位帳戶扣卡費；電子帳單", "加碼每期 400 元", "2027/6/30"], ["大戶卡 悠遊卡自動加值 3%", "無", "同上", "每期 100 元", "2027/6/30"], ["Richart 切換刷 3.3%、LINE Pay 2.3%", "無", "台新帳戶扣卡費；當天切對方案。沒設扣款只剩 1.3%", "以信用額度加 30 萬計算", "2027/12/31"], ["Richart Chill刷 最高 10%", "無", "同上，切「Chill刷」；限指定店家", "同上", "2026/12/31"], ["Richart LINE Pay 再加 1.5%", "無", "領 12 月券，限量；綁台新 LINE 官方帳號；台新帳戶扣卡費", "每月 500 點", "2026/12/31"], ["U Bear 一般 1%", "無，但單筆不到 100 元會捨去成 0", "電子帳單加玉山帳戶扣款，只做一項剩 0.5%", "無上限", "2027/2/28"], ["U Bear 網購、街口、LINE Pay 3%", "無，但單筆不到 50 元加碼會捨去成 0", "電子帳單", "加碼每期 150 元", "2027/2/28"], ["U Bear 數位訂閱 10%", "無", "限官網列出的指定平台", "每期 100 元", "2027/2/28"], ["華南 i網購 2%", "單筆滿 300 元", "電子帳單；綁華南 LINE 個人化服務", "每期 200 元", "不明"]];
+const T=[["大戶卡 國內 3.5%、國外 4.5%", "無", "大戶等級（當月平均資產 30 萬，或單筆換匯 5,000 元，次月生效）；永豐數位帳戶扣卡費；電子帳單", "加碼每期 400 元", "2027/6/30"], ["大戶卡 悠遊卡自動加值 3%", "無", "同上", "每期 100 元", "2027/6/30"], ["Richart 切換刷 3.3%、LINE Pay 2.3%", "無", "台新帳戶扣卡費；當天切對方案。沒設扣款只剩 1.3%", "以信用額度加 30 萬計算", "2027/12/31"], ["Richart Chill刷 最高 10%", "無", "同上，切「Chill刷」；限指定店家", "同上", "2027/3/31"], ["Richart LINE Pay 再加 1.5%", "無", "領 12 月券，限量；綁台新 LINE 官方帳號；台新帳戶扣卡費", "每月 500 點", "2026/12/31"], ["U Bear 一般 1%", "無，但單筆不到 100 元會捨去成 0", "電子帳單加玉山帳戶扣款，只做一項剩 0.5%", "無上限", "2027/2/28"], ["U Bear 網購、街口、LINE Pay 3%", "無，但單筆不到 50 元加碼會捨去成 0", "電子帳單", "加碼每期 150 元", "2027/2/28"], ["U Bear 數位訂閱 10%", "無", "限官網列出的指定平台", "每期 100 元", "2027/2/28"], ["華南 i網購 2%", "單筆滿 300 元", "電子帳單；綁華南 LINE 個人化服務", "每期 200 元", "不明"]];
 const dt=x=>{const m=x.match(/^(\d+)\/(\d+)\/(\d+)$/);return m?[m[1],m[2].padStart(2,'0'),m[3].padStart(2,'0')].join('-'):'9999'};
 $('cards').innerHTML=T.filter(r=>dt(r[4])>=today).map(r=>'<tr>'+r.map(x=>`<td>${x}</td>`).join('')+'</tr>').join('');
 document.querySelectorAll('[data-until]').forEach(e=>e.hidden=e.dataset.until<today);document.querySelectorAll('[data-from]').forEach(e=>e.hidden=e.dataset.from>today);
 const due=Object.values(C).filter(c=>c[2]<today).map(c=>c[0]);if(due.length)$('due').innerHTML=`<b>需要重查：</b>${due.join('、')}的回饋已到期，先不列入推薦。`;
-const S=[['玉山 U Bear 網購清單與訂房延後扣款（官網）','https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear?tabid=tab02'],['永豐 2027 上半年一般消費定義（官網）','https://bank.sinopac.com/sinopacBT/personal/credit-card/news/20261027144258409000000000000820.html'],['日本 PayPay 各家匯率實測（部落格）','https://www.beurlife.com/2025/03/how_to_use_paypay_in_japan.html'],['日本 PayPay 可綁哪些卡（部落格）','https://pokem.tw/what-is-paypay/'],['永豐大戶卡（官網）','https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html'],['大戶等級 2027 上半年（官網）','https://dawho.tw/hot/2027h1offer/'],['台新 Richart 卡（官網）','https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3'],['Richart LINE Pay 領券（官網）','https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/77509a62-84c5-11f0-b432-0050568c09e3'],['玉山 U Bear（官網）','https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear'],['華南 i網購生活卡（第三方整理）','https://creditcards.com.tw/creditcard/hncb-icash-online-shopping-credit-card-cashback/'],['大戶卡綁街口、LINE Pay 有回饋（部落格作者回覆）','https://www.beurlife.com/2019/06/sinopac-bank-high-rebate-dawho-card.html']];
+const S=[['街口日本 PayPay 活動（官網）','https://mkt.jkopay.com/zh-TW/campaign/japan'],['街口綁華南帳戶 10%（官網）','https://mkt.jkopay.com/zh-TW/campaign/hncb'],['台新街口豬富卡（街口官網）','https://mkt.jkopay.com/zh-TW/campaign/jkocard'],['玉山 U Bear 網購清單與訂房延後扣款（官網）','https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear?tabid=tab02'],['永豐 2027 上半年一般消費定義（官網）','https://bank.sinopac.com/sinopacBT/personal/credit-card/news/20261027144258409000000000000820.html'],['日本 PayPay 各家匯率實測（部落格）','https://www.beurlife.com/2025/03/how_to_use_paypay_in_japan.html'],['日本 PayPay 可綁哪些卡（部落格）','https://pokem.tw/what-is-paypay/'],['永豐大戶卡（官網）','https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html'],['大戶等級 2027 上半年（官網）','https://dawho.tw/hot/2027h1offer/'],['台新 Richart 卡（官網）','https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3'],['Richart LINE Pay 領券（官網）','https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/77509a62-84c5-11f0-b432-0050568c09e3'],['玉山 U Bear（官網）','https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear'],['華南 i網購生活卡（第三方整理）','https://creditcards.com.tw/creditcard/hncb-icash-online-shopping-credit-card-cashback/'],['大戶卡綁街口、LINE Pay 有回饋（部落格作者回覆）','https://www.beurlife.com/2019/06/sinopac-bank-high-rebate-dawho-card.html']];
 $('src').innerHTML=S.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');

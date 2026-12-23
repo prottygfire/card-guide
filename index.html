@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>刷卡對照表</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a5cff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f3f4f6);--sub:light-dark(#4b5058,#b3b9c2);--line:light-dark(#d9dce1,#333943);--soft:light-dark(#f3f4f6,#191e26);--hot:light-dark(#c81e17,#ff7a73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,"Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+section,header{padding:clamp(24px,4vw,48px) max(5vw,16px);max-width:1240px;margin:auto}
+header{padding-bottom:12px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 10px;font-weight:900}
+h2{font-size:clamp(22px,3.4vw,30px);line-height:1.2;margin:0 0 14px;font-weight:900}
+p{margin:0 0 12px;max-width:70ch}small,.sub{color:var(--sub);font-size:14px}
+#pay,#where{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 10px}#where{grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}
+[hidden]{display:none!important}label{display:block;font-weight:700;margin:14px 0 6px}#amt{max-width:280px}#trip h2{margin-top:32px}.neg strong{color:var(--hot)}
+@media(max-width:560px){#pay{grid-template-columns:repeat(2,minmax(0,1fr))}}
+button{font:inherit;font-weight:700;min-height:48px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+button[aria-pressed=true]{background:#0a5cff;border-color:#0a5cff;color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+input{font:inherit;width:100%;min-height:48px;padding:0 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 36px;margin-top:10px}
+article{border-top:1px solid var(--line);padding:16px 0}
+h3{margin:0;font-size:18px;line-height:1.35}article>.sub{margin:0 0 8px}
+.pick{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:0 10px;padding:5px 0;align-items:baseline}
+.pick i{width:14px;height:14px;border-radius:50%;border:4px solid var(--c);align-self:start;margin-top:6px}
+.pick b{font-size:16px}.pick strong{font-size:18px;font-weight:800}
+article>.pick:first-of-type b,article>.pick:first-of-type strong{font-size:22px;line-height:1.3}
+article>.pick:first-of-type i{background:var(--c);margin-top:8px}
+.pick span{grid-column:2/4;color:var(--sub);font-size:14px;line-height:1.5}
+.q{color:var(--hot);font-weight:700}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}#chips button{min-height:44px;padding:0 14px;font-weight:600}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}summary::before{content:"＋"}details[open]>summary::before{content:"－"}summary::-webkit-details-marker{display:none}
+#hero article{border:0;padding-bottom:4px}details.sec{border-top:1px solid var(--line);padding:8px 0}details.sec>summary{font-size:20px;min-height:56px}.more summary{font-size:14px;color:var(--sub)}#all.q>summary{display:none}#due:empty{display:none}#due{border:2px solid var(--hot);border-radius:10px;padding:10px 14px;margin:12px 0 0}
+.band{background:var(--soft)}
+ol,ul{margin:0;padding-left:1.3em;max-width:75ch}li{margin-bottom:10px}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--sub)}
+td:first-child{font-weight:700}
+a{color:inherit;text-underline-offset:3px}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-size:18px}#gate td::before{color:var(--sub)}#gate td:nth-child(2)::before{content:"最低消費："}#gate td:nth-child(3)::before{content:"要先完成："}#gate td:nth-child(4)::before{content:"上限："}#gate td:nth-child(5)::before{content:"有效到："}}
+</style></head><body>
+<header>
+<h1>這筆刷哪張？</h1>
+<p>先選付款方式。一般店家看第一張，額度用完換第二張；特殊店家用搜尋。</p>
+<div id="pay" role="group" aria-label="付款方式"><button data-p="j">街口支付</button><button data-p="l">LINE Pay</button><button data-p="d">直接刷卡</button><button data-p="t">出國</button></div>
+<div id="due"></div>
+</header>
+<section style="padding-top:0"><div id="home">
+<input id="find" type="search" placeholder="找店家，例如：高鐵、momo、海底撈" aria-label="找店家">
+<div id="chips" role="group" aria-label="常用通路"><button data-q="超商">超商</button><button data-q="餐廳">餐廳</button><button data-q="飲料">飲料</button><button data-q="網購">網購</button><button data-q="加油">加油</button><button data-q="高鐵">高鐵</button><button data-q="停車">停車</button></div>
+<div id="hero" aria-live="polite"></div>
+<details class="sec" id="all"><summary>所有通路</summary><div id="list" aria-live="polite"></div></details></div>
+<div id="trip" hidden>
+<div id="where" role="group" aria-label="國家"><button data-w="jp">日本</button><button data-w="kr">韓國</button><button data-w="xx">其他國家</button></div>
+<label for="amt">預計花多少（台幣）</label><input id="amt" type="number" inputmode="numeric" min="0" step="1000" value="30000">
+<p class="sub" style="margin-top:8px">實拿＝回饋－手續費或匯差，超過加碼上限的部分已用較低的回饋計算。</p>
+<div id="net" aria-live="polite"></div>
+<div id="jpnote">
+<h2>日本怎麼付</h2>
+<ol>
+<li><b>店家收信用卡就直接刷。</b><span data-until="2026-12-31">先用已登錄的 J 卡（到 12/31），再</span>用大戶卡，單趟約 16,000 元內，超過換 Richart 切「玩旅刷」。要選日圓結帳，不要選台幣。</li>
+<li><b>只收現金或 PayPay 的店，再用掃碼。</b>台新 Pay+ 帳面實拿較高，但要先開通並切「Pay著刷」；街口比較省事。</li>
+<li><b>付款前看 App 顯示的台幣金額。</b>免手續費不等於省下 1.5%，因為它用銀行賣出價換算，比刷卡匯率貴。</li>
+<li><b>交通卡儲值（Suica、ICOCA）用 Richart 切「玩旅刷」。</b>3.3% 扣手續費後實拿 1.8%。<span data-until="2026-12-31">J 卡用 Apple Pay 儲值可到 10%，但要單筆滿 2,000 元、登錄且限量，加碼最多 200 元（到 12/31）。</span></li>
+</ol>
+<h2>PayPay 可以綁哪張卡</h2>
+<p>台灣的卡通常無法直接綁進日本的 PayPay App，要用台灣的 App 掃店家的 PayPay 碼。</p>
+<ul>
+<li data-until="2027-06-30"><b>街口支付：</b>只能綁台新街口卡。2% 街口幣，到 2027/6/30。</li>
+<li data-until="2027-12-31"><b>台新 Pay+：</b>在 Richart Life App 的「海外支付」，綁 Richart 卡。3.8% 點數，到 2027/12/31。</li>
+<li><b>玉山 Wallet：</b>可以綁 U Bear，但第三方整理說沒有回饋，不建議。</li>
+<li><b>不能用：</b>大戶卡、J 卡、幣倍卡、iLEO；LINE Pay 沒有支援日本 PayPay。</li>
+<li>標示「PayPay Money Only」的店、網購和部分販賣機不能掃，仍要帶信用卡和少量現金。</li>
+</ul>
+<h2>匯差是怎麼算的</h2>
+<table class="stack"><thead><tr><th>付款方式</th><th>用什麼匯率</th><th>額外成本</th></tr></thead><tbody>
+<tr><td>直接刷卡</td><td>國際組織匯率</td><td>1.5% 手續費</td></tr>
+<tr><td>街口掃 PayPay</td><td>台新銀行每天 9 點的即期賣出價</td><td>免手續費，但比刷卡匯率貴約 0.9%（估計，範圍 0.5%～1.0%）</td></tr>
+<tr><td>台新 Pay+ 掃 PayPay</td><td>台新銀行現金賣出價再減優惠（第三方整理）</td><td>免手續費，但貴約 1.6%（估計，兩筆網友實測為 1.5% 和 1.8%）</td></tr>
+</tbody></table>
+<p class="sub" style="margin-top:12px">街口的匯差是估計值，6/22 的一篇實測約 0.9%。匯率每天不同。</p>
+</div></div></section>
+
+<section id="info">
+<details class="sec" data-until="2027-06-30"><summary>額度用完的換卡順序</summary>
+<table class="stack"><thead><tr><th>付款方式</th><th>順序</th></tr></thead><tbody>
+<tr><td>街口支付</td><td><span data-until="2027-02-28">U Bear 3%（每期 7,500 元）→ </span>大戶卡 3.5% → <span data-until="2026-12-31">iLEO 2%（到 12/31）→ </span>街口卡 1%。精選通路直接用街口卡 3.5%。</td></tr>
+<tr><td>LINE Pay</td><td><span data-until="2027-02-28">U Bear 3%（每期 7,500 元）→ </span>大戶卡 3.5% → Richart 切「Pay著刷」2.3%。<span data-until="2026-12-31">已領 12 月券的話，Richart 是 3.8%，可以最先用。</span></td></tr>
+<tr><td>直接刷卡</td><td>大戶卡 3.5% → Richart 切對方案 3.3% → 街口卡 1%。</td></tr>
+</tbody></table>
+<p style="margin-top:12px">大戶卡每期約 16,000 元的額度由直接刷、海外、街口和 LINE Pay 共用。那一期直接刷或海外比較多，就不要再用它付街口和 LINE Pay。</p></details>
+<details class="sec"><summary>最容易漏掉回饋的地方</summary><ol>
+<li><b>U Bear、大戶卡和 Richart 在便利商店沒有回饋。</b>街口刷超商請改綁台新街口卡，拿 1% 街口幣。</li>
+<li><b>大戶卡在連鎖飲料店、速食店和停車場沒有回饋，用街口或 LINE Pay 付也一樣。</b>這是永豐 2027 上半年公告寫明的。</li>
+<li><b>Richart 綁街口拿不到加碼。</b>它適合直接刷，或在 LINE Pay 用「Pay著刷」。刷之前要先切方案，每天只能切一次，以當天 23:59 的方案計算整天消費。</li>
+<li><b>U Bear 和 Richart 逐筆捨去小數。</b>U Bear 單筆不到 100 元，1% 就是 0；不到 50 元，2% 加碼也是 0。</li>
+<li><b>大戶等級每個月要重新達成。</b>當月平均資產滿 30 萬，或單筆台幣換外幣滿 5,000 元，任一達成，下個月才是大戶。掉到「大大」就只剩 1%。</li>
+</ol></details>
+<details class="sec"><summary>每項回饋的門檻</summary><p>已到期的項目會自動隱藏。</p><table class="stack" id="gate"><thead><tr><th>回饋</th><th>最低消費</th><th>要先完成</th><th>上限</th><th>有效到</th></tr></thead><tbody id="cards"></tbody></table></details>
+<details class="sec"><summary>換年要留意</summary><ul>
+<li data-until="2026-12-31"><b>12/31 截止：</b>Richart「Chill刷」最高 10%、LINE Pay 領券加碼、富邦 J 卡日韓泰回饋、iLEO 的街口與 LINE Pay 回饋。明年是否延續尚未查到。</li>
+<li data-until="2026-12-31"><b>12/31 前：</b>12 月的 LINE Pay 1.5% 加碼券要先領取，並綁定台新 LINE 官方帳號，每月上限 500 點，數量有限。</li>
+<li data-until="2027-06-30"><b>2027/1/1：</b>新光銀行併入台新。新光信用卡除少數聯名卡外都轉為 Richart 卡。若卡號更換，原本綁定的支付和代扣要重設。</li>
+<li data-until="2027-06-30"><b>2027/6/30 截止：</b>大戶卡、街口卡、幣倍卡的現行回饋。U Bear 更早，到 2027/2/28。</li>
+<li data-from="2027-07-01">這張表的權益已超過半年沒查，請先重查再使用。</li>
+</ul></details>
+<details class="sec"><summary>查證範圍與來源</summary>
+<p>查詢日 2026/12/23。標示「<span class="q">待確認</span>」的項目，官方頁沒寫清楚或只有第三方資料，一律排在已確認的卡後面。海外交易另有 1.5% 手續費，只有「出國」頁已扣除，其他頁沒有扣。</p>
+<ul id="src"></ul></details>
+</section>
+<script>
+{
+const C={big:['永豐大戶卡','#e6261f','2027-06-30'],bear:['玉山 U Bear','#ffb400','2027-02-28'],jk:['台新街口卡','#d6336c','2027-06-30'],ri:['台新 Richart（GoGo）','#0a5cff','2027-12-31'],db:['永豐幣倍卡','#7a4cd9','2027-06-30'],jc:['富邦 J 卡','#00a05a','2026-12-31'],il:['第一 iLEO','#0097a7','2026-12-31'],hn:['華南 i網購','#8a6d3b','9999-12-31']};
+// [卡, 回饋, 說明, 到期日(可省), 待確認]
+const Y='2026-12-31',big=['big','3.5%','每期約 16,000 元內；要維持大戶等級'],bigj=['big','3.5%','當期直接刷和海外不多時才用，合計約 16,000 元內；官網未點名街口'],bigl=['big','3.5%','當期直接刷和海外不多時才用，合計約 16,000 元內'],
+bear=['bear','3%','每期先刷到 7,500 元，超過剩 1%'],pay=['ri','2.3%','無低消，先切「Pay著刷」'],cp=['ri','3.8%','要先領 12 月券並綁台新 LINE 官方帳號；切「Pay著刷」，加碼上限 500 點',Y],il=['il','2%','無低消；單筆滿 1,000 元是 3%（加碼每期上限 200 元）'],hn=['hn','2%','單筆滿 300 元才有，每期上限 200 元；10 月後活動未查到',,1],jk1=['jk','1%','無上限'],
+Gj=[bear,bigj,il,jk1],Gl=[bear,bigl,cp,pay,il,hn],ez=['big','3%','改嗶大戶卡的悠遊卡，自動加值時才有回饋；每期約 3,300 元內'],
+jk35=n=>['jk','3.5%',n||'精選通路，免切換'],ri=(m,r='3.3%')=>['ri',r,'先切「'+m+'」'],chill=['ri','10%','先切「Chill刷」；限直刷或 LINE Pay','2026-12-31'];
+const D=[
+['一般店家、不知道選哪張','沒列在下面的都看這裡',Gj,Gl,[big,['jk','1%','無上限，大戶額度用完再刷']]],
+['便利商店（超商）','7-11、全家、萊爾富、OK',[['jk','1%','無低消，只有街口綁街口卡才算'],['il','2%','官網寫街口筆筆 2%，但沒寫超商算不算','2026-12-31',1]],0,[ez],'改用街口支付綁街口卡。LINE Pay 沒有查到有回饋的卡。'],
+['水電瓦斯、台灣大電信費','街口 App 的「繳費」功能',[['jk','最高 2.15%','當月繳費滿 1,000 元，要自己領 20 元券，限量；未滿只有 0.15%']],0,0,'改用街口 App 繳費並綁街口卡。U Bear、J 卡都排除水電瓦斯。'],
+['家樂福（萬家福）、超市','全聯、大全聯除外',Gj,Gl,[big,ri('天天刷')]],
+['全聯、大全聯','',0,0,[ez],'大戶、J 卡、Richart 都明列沒有回饋。可以直接嗶大戶卡的悠遊卡，請看「直接刷卡」。'],
+['餐廳','',Gj,Gl,[big,ri('好饗刷')]],
+['海底撈、詹記、屋馬、茶六','Chill刷指定餐廳',Gj,[chill,...Gl],[chill,big,ri('好饗刷')]],
+['50嵐、得正、五桐號、龜記','Chill刷指定飲料店',[jk1,['bear','3%','每期先刷到 7,500 元；連鎖飲料是否排除未查清',,1]],[chill,cp,pay],[chill]],
+['麥當勞、摩斯等連鎖速食','大戶卡在這類店家沒有回饋',[jk1],[cp,pay],0,'實體刷卡多走小額支付平台，通常不給回饋，改用街口或 LINE Pay。'],
+['清心福全、85度C','飲料店，街口卡精選，建議用街口付',[jk35()],[jk35()],[['jk','2.5%','實體卡少了 1% 基本回饋，改用街口較好']]],
+['小額飲料、早餐','單筆不到 100 元',[['jk','1%','四捨五入，滿 50 元才有 1 元'],['big','3.5%','限非連鎖小店；整期加總計算，沒有低消',,1]],[['ri','2.3%','切「Pay著刷」；逐筆捨去，滿 44 元才有 1 點'],['big','3.5%','限非連鎖小店；整期加總計算，沒有低消',,1]],0,'連鎖飲料和速食的實體刷卡多走小額支付平台，通常不給回饋，改用街口或 LINE Pay。'],
+['高鐵','含高鐵 App 購票',[jk35()],[jk35()],[jk35(),ri('天天刷')]],
+['台鐵','',Gj,Gl,[big,ri('天天刷')]],
+['Uber、停車（USPACE、俥亭）','Uber 限台灣也可用天天刷',[jk35()],[jk35()],[jk35(),ri('天天刷')]],
+['悠遊卡自動加值','捷運、公車',0,0,[['big','3%','用大戶卡那張悠遊卡，每期約 3,300 元內'],['jc','10%','要登錄且限量','2026-12-31',1]],'自動加值跟卡片走，不是用支付 App。請看「直接刷卡」。'],
+['加油','中油直營',Gj,Gl,[big,ri('天天刷'),['bear','3%','要綁中油Pay；當月滿 3,000 元登錄再加 3%','2026-12-31']]],
+['momo、蝦皮、PChome、酷澎','網購',Gj,Gl,[big,ri('數趣刷'),bear]],
+['iHerb、Amazon、淘寶','海外網購',0,[bigl,pay],[ri('數趣刷'),bear,['db','5%～6%','每期 20,000 元內；要大戶等級並設台、外幣自動扣繳',,1]]],
+['ChatGPT、Gemini、Netflix、Steam、Nintendo','數位訂閱',0,0,[['bear','10%','每期 1,000 元內'],ri('數趣刷')],'直接在平台綁卡，請看「直接刷卡」。'],
+['Claude、Notion、Canva','AI 與工具訂閱',0,0,[ri('數趣刷')],'直接在平台綁卡，請看「直接刷卡」。'],
+['KKday、Klook、Agoda、Airbnb','要在線上付款',[jk35()],[jk35()],[jk35(),ri('玩旅刷'),['db','5%～6%','每期 20,000 元內；台幣結帳算不算要先問',,1]]],
+['Booking.com、Hotels.com、Trip.com','',0,[bigl,pay],[ri('玩旅刷'),['big','3.5%～4.5%','外幣結帳 4.5%；國外訂房網刷台幣不算國外'],['db','5%～6%','每期 20,000 元內；台幣結帳算不算要先問',,1]]],
+['機票、旅行社','航空公司官網或指定旅行社',0,[bigl,pay],[big,ri('玩旅刷'),['db','5%～6%','每期 20,000 元內；台幣結帳算不算要先問',,1]]],
+['新光三越、遠東百貨、三井、LaLaport','街口卡精選百貨',[jk35()],[jk35()],[jk35(),ri('大筆刷')]],
+['SOGO、微風、京站、誠品生活、IKEA、UNIQLO','',Gj,Gl,[big,ri('大筆刷')]],
+['康是美、美廉社','限實體門市',[jk35()],[jk35()],[jk35()]],
+['屈臣氏、寶雅、杏一、大樹','',Gj,Gl,[big,ri('天天刷')]],
+['日本交通卡儲值','Suica、ICOCA、PASMO',0,0,[ri('玩旅刷'),['jc','10%','Apple Pay 儲值單筆滿 2,000 元，要登錄且限量，加碼上限 200 元','2026-12-31',1]],'請直接刷卡儲值，不能用街口或 LINE Pay。'],
+['韓國當地','',[jk35('韓國消費，免切換')],[jk35('韓國消費，免切換')],[['jc','6%','單筆滿 1,000 元且要登錄，加碼每季上限 1,000 元；沒登錄 3%','2026-12-31'],['big','4.5%','跟國內共用加碼額度'],jk35('額度高，適合大額')]],
+['日本當地','',[['jk','2%','掃日本 PayPay，免手續費但有匯差，實拿約 1.1%；詳見「出國」']],0,[['jc','6%','單筆滿 1,000 元且要登錄，加碼每季上限 1,000 元；沒登錄 3%','2026-12-31'],['big','4.5%','跟國內共用加碼額度'],ri('玩旅刷')],'LINE Pay 不支援日本 PayPay。請直接刷卡，或用街口掃 PayPay；實拿比較看「出國」。'],
+['其他國家實體店','',0,0,[['big','4.5%','跟國內共用加碼額度'],ri('玩旅刷'),['db','6%','每期 20,000 元內；要大戶等級並設台、外幣自動扣繳',,1]],'海外請直接刷卡，並選當地貨幣。'],
+['保險費','',[['jk','最高 2.15%','走街口 App 繳費；加碼最多 20 元']],0,[['ri','1.3%','免切換'],['jk','1%','無上限']],'保費請直接刷 Richart。']
+];
+const now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+let was=false,mode='j';try{mode=localStorage.getItem('card-guide.pay')||'j'}catch{}
+const $=i=>document.getElementById(i),live=p=>(p[3]||C[p[0]][2])>=today;
+const pick=p=>{const c=C[p[0]];return `<div class="pick" style="--c:${c[1]}"><i></i><b>${c[0]}</b><strong>${p[1]}</strong><span>${p[4]?'<em class="q" style="font-style:normal">待確認</em>　':''}${p[2]}${p[3]?`（到 ${p[3].slice(5).replace('-','/')}）`:''}</span></div>`};
+// 出國：[卡, 付法, 國家, 基本%, 加碼%, 加碼可刷額(台幣,0=無上限), 成本%, 成本名稱, 說明, 到期日, 待確認]
+const F='手續費',X='匯差約',N=[
+['jc','直接刷，已登錄','jp kr',3,3,33333,1.5,F,'單筆滿 1,000 元、當地面對面刷，加碼每季上限 1,000 元；要設富邦扣款或電子帳單'],
+['jc','直接刷，沒登錄','jp kr',3,0,0,1.5,F,'無上限；要設富邦扣款或電子帳單'],
+['db','直接刷實體店','jp kr xx',2,4,20000,1.5,F,'要大戶等級或前月資產 10 萬，台、外幣都設自動扣款；從外幣帳戶扣款',,1],
+['big','直接刷','jp kr xx',2,2.5,16000,1.5,F,'要維持大戶等級；額度和國內消費共用'],
+['ri','直接刷，切「玩旅刷」','jp kr xx',3.3,0,0,1.5,F,'額度很高，適合大額；當天切好方案'],
+['ri','台新 Pay+ 掃 PayPay','jp',3.8,0,0,1.6,X,'切「Pay著刷」，和「玩旅刷」同一天只能擇一'],
+['ri','台新 Pay+ 掃碼','kr',3.8,0,0,1.8,X,'韓元匯差只有一筆網友實測；切「Pay著刷」',,1],
+['jk','街口掃 PayPay','jp',2,0,0,.9,X,'免切換、免登錄，最省事'],
+['jk','直接刷','kr',1,2.5,400000,1.5,F,'韓國是精選通路，免切換'],
+['il','直接刷實體店','jp kr xx',2,1,0,1.5,F,'要第一銀行扣款和電子帳單，沒設只有 2%；上限未查到',,1],
+['bear','直接刷','jp kr xx',1,0,0,1.5,F,'倒貼，出國不要刷；街口卡在日本直接刷也一樣']];
+let where='jp';
+function trip(){
+ const a=Math.max(0,+$('amt').value||0),f=n=>String(+n.toFixed(1));
+ document.querySelectorAll('#where button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===where));
+ $('jpnote').hidden=where!=='jp';
+ $('net').innerHTML=N.filter(n=>n[2].includes(where)&&(n[9]||C[n[0]][2])>=today).map(n=>{
+  const got=a*n[3]/100+Math.min(a,n[5]||a)*n[4]/100,cost=a*n[6]/100;return{n,got,cost,net:Math.round(got-cost)}})
+ .sort((x,y)=>(x.net<0)-(y.net<0)||(x.n[10]||0)-(y.n[10]||0)||y.net-x.net||(y.n[3]+y.n[4]-y.n[6])-(x.n[3]+x.n[4]-x.n[6])).map(({n,got,cost,net})=>{const c=C[n[0]],g=n[3]+n[4],e=n[9]||C[n[0]][2];
+  return `<article><div class="pick ${net<0?'neg':''}" style="--c:${c[1]}"><i></i><b>${c[0]}</b><strong>${net<0?'倒貼':'實拿'} ${Math.abs(net).toLocaleString()} 元</strong><span>${n[10]?'<em class="q" style="font-style:normal">待確認</em>　':''}${n[1]}：回饋 ${f(g)}% － ${n[7]} ${f(n[6])}% ＝ <b style="font-size:inherit">${f(g-n[6])}%</b>${n[5]?`（加碼到約 ${n[5].toLocaleString()} 元）`:''}<br>回饋 ${Math.round(got).toLocaleString()} 元，成本 ${Math.round(cost).toLocaleString()} 元。${n[8]}（到 ${e.replaceAll('-','/')}）</span></div></article>`}).join('');
+}
+$('where').onclick=e=>{const b=e.target.closest('button');if(b){where=b.dataset.w;trip()}};
+$('amt').oninput=trip;
+const list2=ps=>ps.slice(0,2).map(pick).join('')+(ps.length>2?`<details class="more"><summary>再換 ${ps.length-2} 張</summary>${ps.slice(2).map(pick).join('')}</details>`:'');
+const art=(r,k)=>{const all=r[k]||[],ps=all.filter(live);return `<article><h3>${r[0]}</h3><p class="sub">${r[1]}</p>${ps.length?list2(ps):`<p>${all.length?'原本的回饋已到期，還沒重查。':r[5]||'這種付款方式沒有查到適合的卡，請換「直接刷卡」。'}</p>`}</article>`};
+function draw(){
+ const t=mode==='t';$('trip').hidden=!t;$('home').hidden=t;if(t)trip();
+ document.querySelectorAll('#pay button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===mode));
+ const q=$('find').value.trim().toLowerCase(),k={j:2,l:3,d:4,t:4}[mode];
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===q));
+ const rows=D.slice(q?0:1).filter(r=>!q||(r[0]+r[1]).toLowerCase().includes(q)),none=q&&!rows.length;
+ $('hero').innerHTML=q&&!none?'':(none?'<p style="margin-top:14px">沒有列到這家店，先照一般店家刷。</p>':'')+art(D[0],k);
+ $('all').hidden=!!none;$('all').className='sec'+(q?' q':'');$('all').open=q?true:$('all').open&&!was;was=!!q;
+ $('list').innerHTML=rows.map(r=>art(r,k)).join('');
+}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('find').value=$('find').value===b.dataset.q?'':b.dataset.q;draw()};
+$('pay').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.p;try{localStorage.setItem('card-guide.pay',mode)}catch{}draw()};
+$('find').oninput=draw;draw();
+const T=[["大戶卡 國內 3.5%、國外 4.5%", "無", "大戶等級（當月平均資產 30 萬，或單筆換匯 5,000 元，次月生效）；永豐數位帳戶扣卡費；電子帳單", "加碼每期 400 元", "2027/6/30"], ["大戶卡 悠遊卡自動加值 3%", "無", "同上", "每期 100 元", "2027/6/30"], ["街口卡 精選 3.5%、一般 1%", "無", "街口 App 一直綁著這張卡；免登錄", "精選加碼每月 10,000 元，一般無上限", "2027/6/30"], ["街口卡 繳費 2.15%", "當月繳費滿 1,000 元", "在街口 App 手動領券，限量", "每月 20 元；沒滿只有 0.15%", "2027/6/30"], ["Richart 切換刷 3.3%、LINE Pay 2.3%", "無", "台新帳戶扣卡費；當天切對方案。沒設扣款只剩 1.3%", "以信用額度加 30 萬計算", "2027/12/31"], ["Richart Chill刷 最高 10%", "無", "同上，切「Chill刷」；限指定店家", "同上", "2026/12/31"], ["Richart LINE Pay 再加 1.5%", "無", "領 12 月券，限量；綁台新 LINE 官方帳號；台新帳戶扣卡費", "每月 500 點", "2026/12/31"], ["U Bear 一般 1%", "無，但單筆不到 100 元會捨去成 0", "電子帳單加玉山帳戶扣款，只做一項剩 0.5%", "無上限", "2027/2/28"], ["U Bear 網購、街口、LINE Pay 3%", "無，但單筆不到 50 元加碼會捨去成 0", "電子帳單", "加碼每期 150 元", "2027/2/28"], ["U Bear 數位訂閱 10%", "無", "限官網列出的指定平台", "每期 100 元", "2027/2/28"], ["iLEO 街口、LINE Pay 2%", "無", "綁定這張卡", "加碼每期 500 元", "2026/12/31"], ["iLEO 再加 1%（共 3%）", "單筆滿 1,000 元", "第一銀行帳戶扣款；電子帳單，不可並行紙本", "每期 200 元", "2026/12/31"], ["J 卡 日韓泰 3%、國內 1%", "無", "富邦帳戶扣款或電子帳單擇一，都沒有剩 0.5%", "無上限", "2026/12/31"], ["J 卡 日韓泰 再加 3%（共 6%）", "單筆滿 1,000 元", "每季登錄一次，限量；限當地面對面刷卡", "每季 1,000 元", "2026/12/31"], ["幣倍卡 精選再加 4%", "無", "大戶等級或前月平均資產 10 萬；台幣與外幣帳戶都設自動扣款；電子帳單", "每期 800 元", "2027/6/30"], ["華南 i網購 2%", "單筆滿 300 元", "電子帳單；綁華南 LINE 個人化服務", "每期 200 元", "不明"], ["星展 eco 國內外 1%", "無", "無", "無上限", "2026/12/31"], ["星展 eco 特定國家實體 5%", "無", "當地實體店刷卡", "加碼每期 600 點", "2026/12/31"]];
+const dt=x=>{const m=x.match(/^(\d+)\/(\d+)\/(\d+)$/);return m?[m[1],m[2].padStart(2,'0'),m[3].padStart(2,'0')].join('-'):'9999'};
+$('cards').innerHTML=T.filter(r=>dt(r[4])>=today).map(r=>'<tr>'+r.map(x=>`<td>${x}</td>`).join('')+'</tr>').join('');
+document.querySelectorAll('[data-until]').forEach(e=>e.hidden=e.dataset.until<today);document.querySelectorAll('[data-from]').forEach(e=>e.hidden=e.dataset.from>today);
+const due=Object.values(C).filter(c=>c[2]<today).map(c=>c[0]);if(due.length)$('due').innerHTML=`<b>需要重查：</b>${due.join('、')}的回饋已到期，先不列入推薦。`;
+const S=[['永豐 2027 上半年一般消費定義（官網）','https://bank.sinopac.com/sinopacBT/personal/credit-card/news/20261027144258409000000000000820.html'],['街口日本 PayPay（官網，含匯率算法）','https://mkt.jkopay.com/zh-TW/campaign/japan'],['日本 PayPay 各家匯率實測（部落格）','https://www.beurlife.com/2025/03/how_to_use_paypay_in_japan.html'],['日本 PayPay 可綁哪些卡（部落格）','https://pokem.tw/what-is-paypay/'],['臺灣銀行 2026 年 7 月日圓牌價','https://rate.bot.com.tw/xrt/quote/2026-07/JPY/spot'],['永豐大戶卡（官網）','https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html'],['大戶等級 2027 上半年（官網）','https://dawho.tw/hot/2027h1offer/'],['永豐幣倍卡（官網）','https://dawho.tw/about/dual-currency-card/'],['台新街口卡精選通路（官網）','https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/67e63e69-defd-11f0-b50f-0050568c09e3'],['台新街口卡繳費（官網）','https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/24e1ad87-2cad-11f1-b50f-0050568c09e3'],['台新 Richart 卡（官網）','https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3'],['Richart LINE Pay 領券（官網）','https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/77509a62-84c5-11f0-b432-0050568c09e3'],['玉山 U Bear（官網）','https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear'],['富邦 J 卡（官網）','https://www.fubon.com/banking/personal/credit_card/all_card/omiyage/omiyage.htm'],['第一 iLEO（官網）','https://card.firstbank.com.tw/sites/card/zh_TW/1565691545867'],['華南 i網購生活卡（第三方整理）','https://creditcards.com.tw/creditcard/hncb-icash-online-shopping-credit-card-cashback/'],['星展 eco 永續卡（官網）','https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html'],['新光併入台新（官網）','https://mkp.taishinbank.com.tw/s/2026/merger/qa/qa-item3.html'],['大戶卡綁街口、LINE Pay 有回饋（部落格作者回覆）','https://www.beurlife.com/2019/06/sinopac-bank-high-rebate-dawho-card.html']];
+$('src').innerHTML=S.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
